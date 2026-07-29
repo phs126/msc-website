@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSC Diggerscape | Structural Landscaping &amp; Excavation, Sydney</title>
+<meta name="description" content="MSC Diggerscape — licensed structural landscaping, retaining walls and excavation across Sydney and the Northern Beaches. Fully licensed and insured.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1b1f19;
+    --charcoal-2:#20291f;
+    --green-deep:#213a1d;
+    --green:#3b6e34;
+    --green-bright:#2d6a4f;
+    --green-bright-hover:#1b4332;
+    --green-light:#94c480;
+    --sage-tint:#eaeee0;
+    --clay:#b5541f;
+    --clay-light:#d97a3f;
+    --sandstone:#d9c9a8;
+    --eucalyptus:#5c6b4f;
+    --eucalyptus-light:#7a8a68;
+    --paper:#f6f4ea;
+    --steel:#4a555c;
+    --ink:#211f1c;
+    --line: rgba(28,26,23,0.12);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; height:auto; display:block;}
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:13px;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ===== reveal on scroll ===== */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== top bar ===== */
+  .top-bar{
+    background:var(--charcoal);
+    color:#e5e0d8;
+    font-size:14.5px;
+    font-weight:500;
+    letter-spacing:.02em;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .top-bar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 24px; flex-wrap:wrap; gap:8px;
+  }
+  .top-bar a{
+    text-decoration:none; 
+    color:#ffffff; 
+    font-weight:600;
+    transition:color 0.2s ease;
+  }
+  .top-bar a:hover{color:var(--green-light); text-decoration:underline;}
+
+  /* ===== header ===== */
+  header{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:1000;
+  }
+  header .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 24px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Archivo Black', sans-serif;
+    font-size:19px; letter-spacing:-.02em; text-decoration:none; color:var(--ink);
+  }
+  .logo .mark{
+    width:112px; height:112px; flex-shrink:0;
+    border-radius:50%;
+    object-fit:cover;
+  }
+  .logo small{
+    display:block;
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing:.15em;
+    font-size:10px;
+    color:var(--clay);
+    margin-top:1px;
+  }
+  nav.main-nav{display:flex; align-items:center; gap:30px;}
+  nav.main-nav a{
+    text-decoration:none; color:var(--ink);
+    font-weight:600; font-size:14.5px;
+    position:relative;
+  }
+  nav.main-nav a.navlink::after{
+    content:""; position:absolute; left:0; bottom:-4px;
+    width:0; height:2px; background:var(--green);
+    transition:width .25s ease;
+  }
+  nav.main-nav a.navlink:hover::after{width:100%;}
+  
+  /* ===== 버튼 스타일 ===== */
+  .btn{
+    display:inline-block;
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    font-size:15px;
+    padding:13px 28px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition:all .25s ease;
+    text-align:center;
+  }
+  .btn-clay{
+    background:var(--green-bright); 
+    color:#ffffff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .btn-clay:hover{
+    background:var(--green-bright-hover); 
+    transform:translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .btn-outline{
+    background:transparent; 
+    color:var(--paper); 
+    border-color:rgba(244,240,230,.5);
+    box-shadow:none;
+  }
+  .btn-outline:hover{
+    border-color:var(--paper); 
+    background:rgba(244,240,230,.12);
+    transform:translateY(-2px);
+  }
+  .hamburger{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;
+    z-index:1001;
+  }
+  .hamburger span{width:24px; height:2px; background:var(--ink); display:block; transition:all 0.3s ease;}
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    background:
+      linear-gradient(180deg, rgba(20,24,17,.42) 0%, rgba(18,22,16,.68) 100%),
+      url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    color:#fff;
+    padding:100px 24px 0;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:780px; margin:0 auto; text-align:center; padding-bottom:60px;}
+  .hero .eyebrow{color:var(--green-light); margin-bottom:18px; display:block;}
+  .hero h1{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(28px, 5.4vw, 58px);
+    line-height:1.1;
+    letter-spacing:-.01em;
+    margin-bottom:20px;
+    text-transform:uppercase;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+    word-break:keep-all;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--green-light);
+  }
+  .hero p{
+    font-size:16px; color:#e5e1d6; max-width:560px; margin:0 auto 34px; word-break:keep-all;
+  }
+  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .hero-stats{
+    display:flex; justify-content:center; gap:36px; margin-top:48px; flex-wrap:wrap;
+  }
+  .hero-stats div{text-align:center;}
+  .hero-stats .num{
+    font-family:'JetBrains Mono', monospace; font-size:26px; font-weight:500; color:var(--green-light); display:block;
+  }
+  .hero-stats .lbl{
+    font-family:'Barlow Condensed', sans-serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#bdb6a8; display:block;
+  }
+
+  /* signature: soil cross-section */
+  .strata{display:block; width:100%; height:auto; position:relative; margin-top:30px;}
+
+  /* ===== credentials strip ===== */
+  .cred-strip{
+    background:var(--green-deep);
+    color:var(--sage-tint);
+    padding:0;
+  }
+  .cred-strip .wrap{
+    display:flex; justify-content:space-between; flex-wrap:wrap;
+    padding:18px 24px; gap:16px;
+  }
+  .cred-item{
+    display:flex; align-items:center; gap:10px;
+    font-size:13.5px; font-weight:500; color:#e9e4d8;
+  }
+  .cred-item svg{flex-shrink:0; stroke:var(--green-light);}
+
+  /* ===== section shell ===== */
+  section{padding:80px 0;}
+  .section-head{max-width:620px; margin:0 auto 44px; text-align:center;}
+  .section-head .eyebrow{color:var(--green-deep); margin-bottom:10px; display:block;}
+  .section-head h2{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(24px, 3.4vw, 38px);
+    text-transform:uppercase;
+    letter-spacing:-.01em;
+    margin-bottom:14px;
+  }
+  .section-head p{color:#544f47; font-size:15.5px;}
+
+  /* ===== gallery (NEW) ===== */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;
+  }
+  .gallery-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04); transition:transform .3s ease;
+  }
+  .gallery-card:hover{ transform:translateY(-4px); }
+  .gallery-img{
+    height:220px; overflow:hidden; position:relative;
+  }
+  .gallery-img img{
+    width:100%; height:100%; object-fit:cover; transition:transform .5s ease;
+  }
+  .gallery-card:hover .gallery-img img{ transform:scale(1.05); }
+  .gallery-caption{
+    padding:14px 18px; text-align:center;
+    font-family:'Barlow Condensed', sans-serif; font-weight:700;
+    font-size:16px; text-transform:uppercase; color:var(--ink); letter-spacing:.03em;
+  }
+
+  /* ===== what we do photo grid ===== */
+  .whatwedo-img{
+    width:100%; border-radius:6px; overflow:hidden; border:1px solid var(--line);
+  }
+  .whatwedo-img img{width:100%; height:auto; display:block;}
+
+  /* ===== process ===== */
+  .process-wrap{
+    background:var(--sage-tint); color:var(--ink);
+    border-radius:6px; padding:50px 30px; border:1px solid var(--line);
+  }
+  .process-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px;
+  }
+  .process-step{
+    padding:0 15px; border-left:1px solid rgba(28,26,23,.12);
+    position:relative;
+  }
+  .process-step:first-child{border-left:none; padding-left:0;}
+  .process-num{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--green-deep); margin-bottom:14px; display:block;
+  }
+  .process-step h4{
+    font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.03em;
+    font-size:19px; margin-bottom:10px;
+  }
+  .process-step p{font-size:13.5px; color:#54604c;}
+
+  /* ===== editorial full-bleed band ===== */
+  .editorial-band{
+    position:relative;
+    min-height:380px;
+    background:
+      linear-gradient(160deg, rgba(27,31,25,.35) 0%, rgba(27,31,25,.72) 100%),
+      url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center;
+    padding:60px 24px;
+  }
+  .editorial-inner{max-width:680px; text-align:center; color:#fff;}
+  .editorial-inner .eyebrow{color:var(--green-light); display:block; margin-bottom:18px;}
+  .editorial-inner p{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(18px, 3.2vw, 34px);
+    text-transform:uppercase;
+    line-height:1.3;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+  .editorial-inner p em{font-style:normal; color:var(--green-light);}
+
+  /* ===== why us / stats ===== */
+  .why-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center;
+  }
+  .why-copy p{color:#544f47; font-size:15.5px; margin-bottom:16px;}
+  .why-copy ul{margin-left:20px; color:#544f47; font-size:15px; margin-bottom:16px;}
+  .why-copy li{margin-bottom:6px;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .stat-box{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  .stat-box .num{
+    font-family:'Archivo Black', sans-serif; font-size:30px; color:var(--green-deep);
+    display:block; margin-bottom:6px;
+  }
+  .stat-box .lbl{font-size:13px; color:#6b6459;}
+
+  /* ===== testimonials ===== */
+  .testi-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px;}
+  .testi-card{
+    background:var(--sage-tint); border-radius:var(--radius); padding:24px;
+    position:relative; border:1px solid var(--line);
+  }
+  .testi-card p{font-size:14.5px; color:#332e26; margin-bottom:16px; font-style:italic;}
+  .testi-name{font-family:'Barlow Condensed', sans-serif; font-weight:700; letter-spacing:.03em; text-transform:uppercase; font-size:14px;}
+  .testi-loc{font-size:12.5px; color:#6b6459;}
+
+  /* ===== quote section ===== */
+  .quote-section{
+    background:#fff; border:1px solid var(--line); border-radius:6px;
+    padding:36px; display:flex; gap:36px; flex-wrap:wrap;
+  }
+  .quote-form-container{flex:1 1 300px;}
+  .quote-form-container h3{
+    font-family:'Archivo Black', sans-serif; font-size:22px; text-transform:uppercase; margin-bottom:8px;
+  }
+  .quote-form-container > p{color:#6b6459; font-size:14px; margin-bottom:24px;}
+  .form-group{margin-bottom:16px;}
+  .form-group label{
+    display:block; margin-bottom:6px; font-weight:600; font-size:13px;
+    font-family:'Barlow Condensed', sans-serif; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .form-group input, .form-group textarea, .form-group select{
+    width:100%; padding:12px 13px; border:1px solid #d8d2c4; border-radius:3px;
+    font-size:14.5px; font-family:'Inter', sans-serif; background:var(--paper);
+    transition:border-color .2s ease;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus{
+    outline:none; border-color:var(--green);
+  }
+  .quote-info{
+    flex:1 1 280px; background:var(--green-deep); color:#fff; padding:32px; border-radius:6px;
+  }
+  .quote-info h3{
+    font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.03em;
+    color:var(--sage-tint); margin-bottom:6px; font-size:22px;
+  }
+  .quote-info > p.sub{color:#b9b3a5; font-size:13.5px; margin-bottom:22px;}
+  .quote-info .row{display:flex; gap:12px; margin-bottom:16px; font-size:14px;}
+  .quote-info .row svg{flex-shrink:0; margin-top:2px; stroke:var(--sage-tint);}
+  .quote-info a{color:#fff; text-decoration:none;}
+  .quote-info a:hover{text-decoration:underline;}
+  .quote-info .fine{
+    margin-top:24px; padding-top:16px; border-top:1px solid rgba(244,240,230,.2);
+    font-size:12px; color:#c7d4bf;
+  }
+
+  /* ===== footer ===== */
+  footer{
+    background:var(--charcoal); color:#8a8375; padding:40px 24px 26px;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  footer .logo{color:var(--paper);}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{text-decoration:none; font-size:13.5px; color:#b9b3a5;}
+  .footer-links a:hover{color:var(--green-light);}
+  .footer-bottom{
+    text-align:center; font-size:12px; margin-top:26px; padding-top:20px;
+    border-top:1px solid rgba(244,240,230,.08); color:#655f54;
+  }
+
+  /* ===== 모바일 최적화 ===== */
+  @media (max-width: 860px){
+    .wrap{padding:0 16px;}
+    .top-bar .wrap{justify-content:center; text-align:center;}
+    
+    header .wrap{padding:8px 16px;}
+    .logo{font-size:16px;}
+    .logo .mark{width:60px; height:60px;}
+
+    nav.main-nav{
+      position:fixed; top:0; left:0; right:0; bottom:0;
+      background:var(--paper);
+      flex-direction:column; align-items:stretch; gap:0;
+      padding:80px 24px 30px;
+      transform:translateX(-100%); transition:transform .3s ease;
+      overflow-y:auto;
+      z-index:999;
+    }
+    nav.main-nav.open{transform:translateX(0);}
+    nav.main-nav a{width:100%; padding:16px 0; border-bottom:1px solid var(--line); font-size:16px;}
+    nav.main-nav .btn{margin-top:20px; width:100%; text-align:center;}
+    .hamburger{display:flex;}
+
+    .hero{padding:60px 16px 0;}
+    .hero-inner{padding-bottom:40px;}
+    .hero-ctas{flex-direction:column; width:100%;}
+    .hero-ctas .btn{width:100%;}
+    .hero-stats{gap:20px; justify-content:space-around;}
+
+    .cred-strip .wrap{justify-content:flex-start; gap:12px;}
+    .cred-item{font-size:12.5px; width:100%;}
+
+    section{padding:50px 0;}
+    .gallery-grid{grid-template-columns:1fr 1fr;} /* 모바일에서 2열 배치 */
+    .gallery-img{height:150px;}
+
+    .process-wrap{padding:30px 20px;}
+    .process-grid{grid-template-columns:1fr;}
+    .process-step{border-left:none; padding-left:0; border-top:1px solid rgba(28,26,23,.12); padding-top:20px; margin-top:10px;}
+    .process-step:first-child{border-top:none; margin-top:0; padding-top:0;}
+
+    .why-grid{grid-template-columns:1fr; gap:30px;}
+    .stat-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .stat-box{padding:15px;}
+    .stat-box .num{font-size:24px;}
+
+    .quote-section{padding:20px; gap:24px;}
+    .quote-info{padding:20px;}
+
+    footer .wrap{flex-direction:column; align-items:flex-start; gap:20px;}
+    .footer-links{flex-direction:column; gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="wrap">
+    <span>Servicing Greater Sydney &amp; Northern Beaches</span>
+    <span><a href="tel:0466068782">0466 068 782</a> &nbsp;·&nbsp; <a href="mailto:mscdiggerscape@gmail.com">mscdiggerscape@gmail.com</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <img src="logo.png" alt="MSC Diggerscape — Earthworks &amp; Landscapes" class="mark"> MSC Diggerscape
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a class="navlink" href="#services">Services</a>
+      <a class="navlink" href="#gallery">Gallery</a>
+      <a class="navlink" href="#process">Process</a>
+      <a class="navlink" href="#why">Why Us</a>
+      <a class="navlink" href="#testimonials">Reviews</a>
+      <a href="#quote" class="btn btn-clay">Get a Free Quote</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow">Sydney &amp; Northern Beaches · Licensed &amp; Insured</span>
+    <h1>We shape the ground your <em>home</em> stands on</h1>
+    <p>Retaining walls, structural landscaping, excavation and drainage — built by operators who read a site before they touch it with a digger.</p>
+    <div class="hero-ctas">
+      <a href="#quote" class="btn btn-clay">Get a Free Onsite Quote</a>
+      <a href="tel:0466068782" class="btn btn-outline">Call 0466 068 782</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="num mono">10+</span><span class="lbl">Years on tools</span></div>
+      <div><span class="num mono">200+</span><span class="lbl">Sydney sites</span></div>
+      <div><span class="num mono">24h</span><span class="lbl">Quote turnaround</span></div>
+    </div>
+  </div>
+
+  <svg class="strata" viewBox="0 0 1200 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 L1200,10 L1200,140 L0,140 Z" fill="#6B8A5A"/>
+    <path d="M0,55 L1200,28 L1200,140 L0,140 Z" fill="#4A6A3E"/>
+    <path d="M0,72 L1200,50 L1200,140 L0,140 Z" fill="#7a5a3a"/>
+    <path d="M0,95 L1200,80 L1200,140 L0,140 Z" fill="#5c452c"/>
+    <path d="M0,116 L60,108 L130,120 L210,104 L300,118 L390,106 L470,122 L560,110 L650,120 L740,108 L830,118 L920,106 L1010,120 L1100,110 L1200,116 L1200,140 L0,140 Z" fill="#3f342a"/>
+    <path d="M0,40 L1200,10" stroke="#F4F0E6" stroke-width="1.5" opacity=".5"/>
+  </svg>
+</div>
+
+<div class="cred-strip">
+  <div class="wrap">
+    <div class="cred-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>Fully Licensed Contractor</div>
+    <div class="cred-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>Public Liability Insured</div>
+    <div class="cred-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 10h4l3 3v3h-7z"/><circle cx="6" cy="20" r="1.6"/><circle cx="18.5" cy="20" r="1.6"/></svg>Own Plant &amp; Machinery Fleet</div>
+    <div class="cred-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20V10M12 10L5 6l7-4 7 4z"/><path d="M5 6v9l7 4 7-4V6"/></svg>10+ Years Structural Landscaping</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="services">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Specialised Site Work</h2>
+      <p>Custom site preparation and landscaping, built precisely for your property from the ground up.</p>
+    </div>
+    <div class="whatwedo-img reveal">
+      <img src="what_we_do.jpg" alt="MSC Diggerscape services">
+    </div>
+  </section>
+
+  <!-- ===== 📸 추가된 Gallery 섹션 ===== -->
+  <section id="gallery">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Work</span>
+      <h2>Recent Projects</h2>
+      <p>Take a look at some of our recent excavation, retaining wall, and landscaping projects across Sydney.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="gallery1.jpg" alt="Excavation Work">
+        </div>
+        <div class="gallery-caption">Excavation &amp; Site Prep</div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="gallery2.jpg" alt="Retaining Wall">
+        </div>
+        <div class="gallery-caption">Retaining Walls</div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="gallery3.jpg" alt="Structural Landscaping">
+        </div>
+        <div class="gallery-caption">Structural Landscaping</div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img">
+          <img src="gallery4.jpg" alt="Turf & Drainage">
+        </div>
+        <div class="gallery-caption">Turf &amp; Drainage</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-head reveal">
+      <span class="eyebrow">How a job runs</span>
+      <h2>Enquiry to Handover</h2>
+      <p>Every job follows the same sequence, so you always know what's next.</p>
+    </div>
+    <div class="process-wrap reveal">
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="process-num mono">01</span>
+          <h4>Project Details & Location</h4>
+          <p>Share your project details and location, and we will get back to you shortly.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num mono">02</span>
+          <h4>Onsite Assessment</h4>
+          <p>We visit the site to review access, soil, and working conditions.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num mono">03</span>
+          <h4>Estimate & Quote</h4>
+          <p>We issue a clear, detailed quote based on the initial site inspection.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num mono">04</span>
+          <h4>Project Launch</h4>
+          <p>Once the quote is approved, we schedule and start your project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="editorial-band reveal">
+  <div class="editorial-inner">
+    <span class="eyebrow">On every site</span>
+    <p>Good ground work is never seen, but it is felt in every step. Beyond the surface lies the true measure of engineering, defined by unseen precision, structural integrity, and strength that time can never compromise.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="why">
+    <div class="why-grid">
+      <div class="why-copy reveal">
+        <span class="eyebrow" style="color:var(--green-deep);">Why homeowners call us back</span>
+        <h2 style="font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(22px,3vw,32px); margin:12px 0 18px;">Transform your outdoor space with MSC Diggerscape!</h2>
+        <p>
+At MSC Diggerscape, we deliver high-quality earthworks, hard landscaping, and soft landscaping services throughout Dee Why and the Northern Beaches.
+From initial site preparation to the final finishing touches, we provide reliable workmanship, practical solutions, and exceptional attention to detail on every project.
+</p>
+
+<p>
+Whether you're creating a new outdoor living space, preparing a site for construction, or transforming your landscape, our experienced team can assist with:
+</p>
+
+<ul>
+  <li>Earthworks and site preparation</li>
+  <li>Excavation and drainage solutions</li>
+  <li>Retaining walls</li>
+  <li>Paving and concreting</li>
+  <li>Garden edging and garden beds</li>
+  <li>Turf laying and planting</li>
+  <li>Complete landscape construction</li>
+</ul>
+        
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat-box"><span class="num mono">10+</span><span class="lbl">Years in structural landscaping &amp; excavation</span></div>
+        <div class="stat-box"><span class="num mono">200+</span><span class="lbl">Completed Sydney projects</span></div>
+        <div class="stat-box"><span class="num mono">5T</span><span class="lbl">Max excavator on the fleet</span></div>
+        <div class="stat-box"><span class="num mono">24h</span><span class="lbl">Average quote response time</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-head reveal">
+      <span class="eyebrow">From the field</span>
+      <h2>What clients say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p>"Turned up on time, dealt with a nightmare side-access block, and the retaining wall hasn't moved an inch through two wet winters."</p>
+        <div class="testi-name">J. Harmon</div>
+        <div class="testi-loc">Mona Vale</div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"Quoted a fair price onsite and stuck to it. Drainage they put in solved a pooling issue three other guys couldn't figure out."</p>
+        <div class="testi-name">S. Patterson</div>
+        <div class="testi-loc">Manly</div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"Communicated well the whole way through and left the site cleaner than they found it. Would use again for the next stage."</p>
+        <div class="testi-name">R. Delacroix</div>
+        <div class="testi-loc">Chatswood</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="quote-section reveal">
+      <div class="quote-form-container">
+        <h3>Request a Free Onsite Quote</h3>
+        <p>Tell us a little about the site and we'll get back to you within 24 hours to arrange a walk-through.</p>
+
+<form name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="quote-request" />
+
+  <p style="display:none;">
+    <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+  </p>
+
+  <div class="form-group">
+    <label>Your Full Name</label>
+    <input type="text" name="name" required placeholder="e.g. John Smith">
+  </div>
+
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" name="phone" required placeholder="e.g. 0400 000 000">
+  </div>
+
+  <div class="form-group">
+    <label>Suburb / Location</label>
+    <input type="text" name="location" placeholder="e.g. Manly, Northern Beaches">
+  </div>
+
+  <div class="form-group">
+    <label>Service Required</label>
+    <select name="service">
+      <option value="Excavation & Earthworks">Excavation & Earthworks</option>
+      <option value="Site Preparation">Site Preparation</option>
+      <option value="Retaining Walls">Retaining Walls</option>
+      <option value="Driveways & Paving">Driveways & Paving</option>
+      <option value="Decks & Fencing">Decks & Fencing</option>
+      <option value="Turf Installation">Turf Installation</option>
+      <option value="Garden Edging">Garden Edging</option>
+      <option value="Complete Landscaping">Complete Landscaping</option>
+      <option value="Other Query">Other Query</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Project Details</label>
+    <textarea name="message" rows="3" placeholder="Briefly describe your project, access, and rough timing..."></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-clay" style="width:100%;">Submit Quote Request</button>
+</form>
+      </div>
+
+      <div class="quote-info">
+        <h3>MSC DIGGERSCAPE PTY LTD</h3>
+        <p class="sub">Sydney's structural landscaping &amp; excavation specialists.</p>
+
+        <div class="row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.4 10.5c0 6.5-8.4 11.5-8.4 11.5S3.6 17 3.6 10.5a8.4 8.4 0 1116.8 0z"/><circle cx="12" cy="10.5" r="3"/></svg>
+          <span><strong>Service Area:</strong> Greater Sydney & Northern Beaches</span>
+        </div>
+        <div class="row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+          <span><strong>Licence:</strong> Fully licensed &amp; insured contractor</span>
+        </div>
+        <div class="row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg>
+          <span><strong>Phone:</strong> <a href="tel:0466068782">0466 068 782</a></span>
+        </div>
+        <div class="row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          <span><strong>Email:</strong> <a href="mailto:mscdiggerscape@gmail.com">mscdiggerscape@gmail.com</a></span>
+        </div>
+
+        <div class="fine">All quote requests are reviewed and responded to within 24 hours.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo" style="font-size:16px; gap:12px;">
+      <img src="logo.png" alt="MSC Diggerscape" style="width:60px; height:60px; border-radius:50%; flex-shrink:0;">
+      MSC DIGGERSCAPE
+    </a>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#quote">Free Quote</a>
+      <a href="tel:0466068782">0466 068 782</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© MSC Diggerscape Pty Ltd. All rights reserved. Structural landscaping &amp; excavation, Sydney.</div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const mainNav = document.getElementById('mainNav');
+  hamburger.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
